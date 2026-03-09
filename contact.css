@@ -1,0 +1,236 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    overflow: auto;
+    transition: background 0.3s, color 0.3s;
+}
+/*to design the hero section*/
+.navbar {
+    position: fixed; 
+    top: 2%;
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 30%;
+    height: 8%;
+    background: #333; 
+    color: white;
+    text-align: center;
+    z-index: 1000;
+    border-radius: 25px;
+    opacity: 0.8;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    margin: 0;
+}
+.navbar ul li {
+    display: inline;
+}
+/*the text of the hero section*/ 
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-family:  "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    padding: 10px 10px;
+    transition: 0.3s;
+    text-align: center;
+}
+/*changes when hovered*/ 
+.navbar ul li a:hover {
+    background: #555;
+    border-radius: 5px;
+}
+/*changes the color if dark mode*/ 
+.dark-mode .navbar {
+    background: #333;
+    color: black;
+}
+/*positions the darkmode btn*/
+.dark-mode-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: absolute;
+    right: 20px; 
+    top: 50%;
+    transform: translateY(-50%);
+}
+.dark-mode-btn img {
+    width: 30px; 
+    height: 30px;
+    transition: opacity 0.3s ease, transform 0.5s ease;
+}
+.dark-mode .dark-mode-btn img {
+    content: url("sun.png"); 
+    transform: rotate(360deg); 
+}
+.intro {
+    color: rgb(170, 0, 0);
+    font-family:  "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    font-size: 150px;
+    line-height: 0.9;
+    position: absolute;
+    left: 30px;
+    top: 30px;
+    text-shadow: 10px 10px 3px rgba(0, 0, 0, 0.5);
+    opacity: 60%;
+}
+.dark-mode .intro {
+    color: white;
+}
+.dark-mode {
+    background-color: white;
+    color: black;
+}
+/*positions the bg header*/    
+.crown {
+    height: 402px;
+    top: 80px;
+    position: absolute;
+    opacity: 50%;
+}
+.dark-mode .crown{
+    opacity: 100%;
+}
+
+/*social media imgs*/
+.fb {
+    width: 40px;
+    position: absolute;
+    top: 420px;
+    left: 1175px;
+}
+.fb:hover {
+    transform: scale(1.09);
+}
+.ig {
+    width: 40px;
+    position: absolute;
+    top: 420px;
+    left: 1230px;
+}
+.ig:hover {
+    transform: scale(1.09);
+}
+.mail {
+    width: 40px;
+    position: absolute;
+    top: 420px;
+    left: 1280px;
+}
+.mail:hover {
+    transform: scale(1.09);
+}
+.blood {
+    position: absolute;
+    top: 600px;
+    left: -15px;
+    opacity: 50%;
+}
+.blood2 {
+    position: absolute;
+    top: 380px;
+    left: 900px;
+    opacity: 40%;
+    z-index: -1;
+}
+/*designs the contact form*/
+#contact-form {
+    max-width: 900px;
+    padding: 20px;
+    background: #333;
+    color: rgb(255, 255, 255);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgb(255, 0, 0);
+    text-align: center;
+    position: relative;
+    top: 550px;
+    left: 200px;
+    opacity: 90%;
+}
+/*changes color if darkmode*/
+.dark-mode #contact-form {
+    background: rgb(107, 0, 0);
+    box-shadow: 0 4px 10px rgb(0, 0, 0);
+}
+#contact-form h2 {
+    margin-bottom: 15px;
+    font-size: 27px;
+    color: #ffffff;
+    font-family: "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    letter-spacing: 2px;
+    animation: bloodDrip 2s infinite alternate;
+}
+/*adds text effect*/
+@keyframes bloodDrip {
+    0% { text-shadow: 0 0 5px red; }
+    50% { text-shadow: 0 5px 10px red; }
+    100% { text-shadow: 0 10px 20px red; }
+}
+/*designs the input field*/
+#form input, #form textarea {
+    width: 800px;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    background: #222;
+    color: white;
+    transition: 0.3s;
+    font-family:  'UnifrakturCook', cursive;
+    letter-spacing: 0.5px;
+}
+.dark-mode #form input, #form textarea {
+    background: rgba(255, 255, 255, 0.527);
+    color: black;
+}
+#form textarea {
+    height: 120px;
+    font-family:  'UnifrakturCook', cursive;
+    letter-spacing: 0.5px;
+}
+/*input field's color is changed when clicked*/
+#form input:focus, #form textarea:focus {
+    background: #444;
+    box-shadow: 0 0 8px #ff0000;
+    border: #580000;
+}
+.dark-mode #form input:focus, #form textarea:focus {
+    background: rgba(255, 255, 255, 0.781);
+}
+
+#form button {
+    width: 200px;
+    padding: 12px;
+    background: #580000;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    letter-spacing: 1px;
+}
+.dark-mode #form button {
+    background: white;
+    color: #580000;
+}   
+#form button:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+.dark-mode #form button:hover {
+    background: black;
+    color: white; 
+}

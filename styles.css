@@ -1,0 +1,447 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    overflow: auto;
+    transition: background 0.3s, color 0.3s;
+}
+html {
+    scroll-behavior: smooth;
+}
+/*to design the hero section*/
+.navbar {
+    position: fixed;
+    top: 2%; 
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 30%; 
+    height: 8%;
+    background: #333; 
+    color: white;
+    text-align: center;
+    z-index: 1000;
+    border-radius: 25px;
+    opacity: 0.8;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    margin: 0;
+}
+.navbar ul li {
+    display: inline;
+}
+/*the text of the hero section*/ 
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-family:  "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    padding: 10px 10px;
+    transition: 0.3s;
+    text-align: center;
+}
+/*changes when hovered*/ 
+.navbar ul li a:hover {
+    background: #555;
+    border-radius: 5px;
+}
+/*changes the color if dark mode*/ 
+.dark-mode .navbar {
+    background: #333; 
+    color: black; 
+}
+/*positions the darkmode btn*/
+.dark-mode-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: absolute;  
+    right: 20px; 
+    top: 50%;
+    transform: translateY(-50%);
+}
+.dark-mode-btn img {
+    width: 30px; 
+    height: 30px;
+    transition: opacity 0.3s ease, transform 0.5s ease;
+}
+.dark-mode .dark-mode-btn img {
+    content: url("sun.png");
+    transform: rotate(360deg); 
+}
+.spider-container {
+    position: absolute;
+    top: -80%;
+    left: 9%;
+    transform: translateX(-50%);
+}
+/*adds the effects of the moving spider*/
+.spider {
+    width: 850px; 
+    animation: moveSpider 4s infinite alternate ease-in-out;
+    filter: invert(1); 
+    transition: filter 0.3s ease-in-out;
+}
+@keyframes moveSpider {
+    0% {
+        transform: translateY(-100px);
+    }
+    100% {
+        transform: translateY(100px);
+    }
+}
+.dark-mode {
+    background-color: white;
+    color: black;
+}
+
+.dark-mode .spider {
+    filter: invert(0); 
+}
+
+.spider-container2 {
+    position: absolute;
+    top: -40%;
+    left: 25%;
+    transform: translateX(-50%);
+}
+/*process is the same, but with different time in animation*/
+.spider2 {
+    width: 500px;
+    animation: moveSpider2 5s infinite alternate ease-in-out;
+    filter: invert(1); 
+    transition: filter 0.3s ease-in-out;
+}
+
+@keyframes moveSpider2 {
+    0% {
+        transform: translateY(-100px);
+    }
+    100% {
+        transform: translateY(100px);
+    }
+}
+/*changes the color of the spider if dark mode*/
+.dark-mode .spider2 {
+    filter: invert(0);
+}
+/*the third spider*/
+.spider-container3 {
+    position: absolute;
+    top: -13%;
+    left: 18%;
+    transform: translateX(-50%);
+}
+.spider3 {
+    width: 280px;
+    animation: moveSpider3 4s infinite alternate ease-in-out;
+    filter: invert(1);
+    transition: filter 0.3s ease-in-out;
+}
+@keyframes moveSpider3 {
+    0% {
+        transform: translateY(-100px);
+    }
+    100% {
+        transform: translateY(100px);
+    }
+}
+.dark-mode .spider3 {
+    filter: invert(0);
+}
+
+/*positions the profile img*/
+.prof {
+    position: absolute;
+    top: 5%;
+    left: 65%;
+    width: 425px;
+    filter: drop-shadow(30px 15px 4px rgba(255, 255, 255, 0.575));
+}
+.dark-mode .prof {
+    filter: drop-shadow(30px 15px 4px rgba(0, 0, 0, 0.575));
+}
+/*designs the intro text*/
+.introw {
+    position: absolute;
+    top: 25%;
+    left: 33%;
+    color: red;
+    font-size: 40px;
+    font-family:  "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    text-align: left;
+    animation: bloodDrip 2s infinite alternate;
+}
+.dark-mode .introw {
+    color: black;
+}
+
+.intro {
+    position: absolute;
+    top: 30%;
+    left: 33%;
+    color: white;
+    font-size: 63px;
+    font-family:  "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    text-align: left;
+    animation: flicker 2.0s infinite alternate;
+}
+/*to add text effects*/ 
+@keyframes bloodDrip {
+    0% { text-shadow: 0 0 5px red; }
+    50% { text-shadow: 0 5px 10px red; }
+    100% { text-shadow: 0 10px 20px red; }
+}
+/*changes color if dark mode*/
+.dark-mode .intro {
+    color: red;
+}
+@keyframes flicker {
+    0% { opacity: 0.2; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+    50% { opacity: 1; text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+    100% { opacity: 0.6; text-shadow: 0 0 15px rgba(255, 255, 255, 0.7); }
+}
+/*designs the text*/
+.intro2 {
+    position: absolute;
+    top: 50%;
+    left: 33%;
+    color: white;
+    font-size: 18px;
+    font-family: 'UnifrakturCook', cursive;
+    text-align: left;
+}
+/*changes color if dark mode*/
+.dark-mode .intro2 {
+    color: black;
+}
+
+/*designs the button*/
+.mor {
+    position: absolute;
+    top: 80%;
+    left: 33%;
+    background: black;
+    color: white;
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 18px;
+    padding: 10px 20px;
+    border: 2px solid white;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: color 0.3s ease, border 0.3s ease;
+    animation: flicker 2.0s infinite alternate;
+}
+@keyframes flicker {
+    0% { opacity: 0.2; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+    50% { opacity: 1; text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+    100% { opacity: 0.6; text-shadow: 0 0 15px rgba(255, 255, 255, 0.7); }
+}
+/*changes when hovered*/
+.mor:hover {
+    color: black;
+    background: white;
+    border-color: red;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+}
+/*effects of button*/
+.mor::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: red;
+    transition: left 0.3s ease-in-out;
+    z-index: -1;
+}
+.mor:hover::before {
+    left: 0;
+}
+
+/*calls the part of the page when the button is clicked*/ 
+#anhi {
+    margin-top: 460px; 
+}
+.dragon{
+    position: absolute;
+    width: 700px;
+    top: 100%;
+    left: 48%;
+    opacity: 35%;
+}
+.style{
+    position: absolute;
+    top: 115%;
+    left: 15%;
+    color: white;
+    font-size: 70px;
+    font-family:  "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    text-align: left;
+    animation: bloodDrip 2s infinite alternate;
+}
+.dark-mode .style{
+    color: black;
+}
+/*arranges the card img*/
+.card {
+    position: relative;
+    width: 200px;  
+    height: 300px; 
+    overflow: hidden;
+    border-radius: 30px;
+    transition: transform 0.3s ease;
+    left: 130px; 
+    top: 1000px;
+}
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    filter: blur(5px);
+}
+
+/*effect of the img when hovered*/
+.card:hover img {
+    filter: blur(0);
+}
+.card:hover .card-background {
+    transform: scale(1.15);
+    background-size: cover;
+}
+.card-grid {
+    display: flex;
+    gap: 30px;
+}
+.card-grid:hover > .card:not(:hover) {
+    transform: scale(0.9);
+}
+.card-grid:hover > .card:not(:hover) .card-background {
+    filter: brightness(0.5) saturate(0) contrast(1.2) blur(10px);
+}
+.card-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: 200px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+.card-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    font-family:  "Goudy Old Style";
+    color: black;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+    z-index: 3;
+}
+.card:hover .card-text {
+    opacity: 0;
+}
+.desc {
+    color: red;
+    font-size: 23px;
+    font-family:  "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    position: absolute;
+    top: 1300px;
+    left: 50%;
+}
+/*bg of the audio section*/
+.rectangle {
+    position: absolute;
+    top: 1480px;
+    width: 1348px;
+    height: 450px;
+}
+.desc2 {
+    color: white;
+    font-family: "Goudy Old Style";
+    font-size: 110px;
+    position: absolute;
+    top: 1450px;
+    left: 59%;
+    transform: translateX(-50%);
+    animation: flicker 2.0s infinite alternate;
+}
+/*positions the img*/
+.cover {
+    width: 360px;
+    height: 360px;
+    position: absolute;
+    top: 1530px;
+    left: 20px;
+}
+/*positions the vinyl*/
+.spin {
+    width: 400px;
+    height: 400px;
+    animation: spin 5s linear infinite; 
+    position: absolute;
+    top: 1510px;
+    left: 170px;
+}
+/*spin vinyl effect*/
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/*designs the audio player*/
+.play {
+    position: absolute;
+    top: 1825px;
+    left: 600px;
+    height: 200px;
+}
+.play audio {
+    width: 380px;
+    height: 30px;
+}
+.play audio::-webkit-media-controls-panel {
+    background-color: rgb(145, 3, 3); 
+}
+.skull{
+    width: 230px;
+    position: absolute;
+    top: 1545px;
+    left: 1060px;
+}
+.ticket {
+    height: 150px;
+    width: auto;
+    position: absolute;
+    top: 1495px;
+    left: 1013px;
+    z-index: 1;
+    transform: rotate(-10deg);
+}
+.cd {
+    height: 175px;
+    width: auto;
+    position: absolute;
+    top: 1700px;
+    left: 1050px;
+}
+.receipt {
+    height: 300px;
+    width: auto;
+    position: absolute;
+    top: 1600px;
+    left: 1170px;
+} 

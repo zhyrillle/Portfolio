@@ -1,0 +1,399 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    overflow: auto;
+    transition: background 0.3s, color 0.3s;
+    display: flex;
+}
+html {
+    scroll-behavior: smooth;
+}
+/*to design the hero section*/
+.navbar {
+    position: fixed; 
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 8%;
+    background: #333;
+    color: white;
+    text-align: center;
+    z-index: 1000;
+    border-radius: 25px;
+    opacity: 0.8;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    margin: 0;
+}
+.navbar ul li {
+    display: inline;
+}
+/*the text of the hero section*/ 
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-family:  "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    padding: 10px 10px;
+    transition: 0.3s;
+    text-align: center;
+}
+/*changes when hovered*/ 
+.navbar ul li a:hover {
+    background: #555;
+    border-radius: 5px;
+}
+/*changes the color if dark mode*/ 
+.dark-mode .navbar {
+    background: #333;
+    color: black;
+}
+/*positions the darkmode btn*/
+.dark-mode-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: absolute; 
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.dark-mode-btn img {
+    width: 30px;
+    height: 30px;
+    transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+.dark-mode .dark-mode-btn img {
+    content: url("sun.png");
+    transform: rotate(360deg);
+}
+/*positions the bg header*/ 
+.video-container {
+    position: fixed;
+    top: 0%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+/*positions the intro text*/ 
+.intro {
+    font-size: 25px;
+    color: rgb(240, 215, 215);
+    font-family: 'UnifrakturCook', cursive;
+    position: absolute;
+    top: 30%;
+    left: 55%;
+    overflow: hidden; 
+    border-right: .25em solid rgb(192, 0, 0);
+}
+.dark-mode .intro {
+    color: red;
+}
+.quis {
+    font-size: 50px;
+    color: red;
+    font-family: "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    position: absolute;
+    top: 55%;
+    left: 10%;
+    overflow: hidden; 
+    border-right: .15em solid rgb(255, 0, 0);
+    white-space: nowrap; 
+    animation: 
+    typing 7.5s steps(40, end),
+    blink-caret .75s step-end infinite,
+    flicker1 2.0s infinite alternate;
+}
+.dark-mode .quis {
+    color: white;
+}
+/*to add text effects*/ 
+@keyframes flicker1 {
+    0% { opacity: 0.2; text-shadow: 0 0 10px rgb(226, 0, 0); }
+    50% { opacity: 1; text-shadow: 0 0 20px rgba(255, 0, 0, 0.473); }
+    100% { opacity: 0.6; text-shadow: 0 0 15px rgba(179, 0, 0, 0.486); }
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 37% }
+  }
+  
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: rgb(90, 0, 0); }
+}
+/*designs the button*/ 
+.ye {
+    position: absolute;
+    top: 82%;
+    left: 52%;
+    background: black;
+    color: white;
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 18px;
+    padding: 10px 20px;
+    border: 2px solid white;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: color 0.3s ease, border 0.3s ease;
+    animation: flicker 2.0s infinite alternate;
+}
+@keyframes flicker {
+    0% { opacity: 0.2; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+    50% { opacity: 1; text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+    100% { opacity: 0.6; text-shadow: 0 0 15px rgba(255, 255, 255, 0.7); }
+}
+/*changes the effects when hovered*/ 
+.ye:hover {
+    color: black;
+    background: white;
+    border-color: red;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+}
+
+.ye::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: red;
+    transition: left 0.3s ease-in-out;
+    z-index: -1;
+}
+.ye:hover::before {
+    left: 0;
+}
+.yes {
+    position: absolute;
+    top: 82%;
+    left: 41%;
+    background: black; 
+    color: white; 
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 18px;
+    padding: 10px 20px;
+    border: 2px solid white; 
+    border-radius: 8px;
+    overflow: hidden;
+    transition: color 0.3s ease, border 0.3s ease;
+    animation: flicker 2.0s infinite alternate;
+}
+.yes:hover {
+    color: black;
+    background: white;
+    border-color: red; 
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+}
+.yes::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: red;
+    transition: left 0.3s ease-in-out;
+    z-index: -1;
+}
+.yes:hover::before {
+    left: 0;
+}
+/*calls the part of the page when the button is clicked*/ 
+#anhi {
+    margin-top: 1000px; 
+}
+/*positions the bg image*/ 
+.rectangle {
+    position: absolute;
+    top: 700px;
+    width: 1347px;
+    height: 470px;
+    opacity: 20%;
+}
+.me {
+    position: absolute;
+    top: 660px;
+    left: 30%;
+    font-size: 100px;
+    font-family: "Old English Text MT", "Goudy Old Style", "Century Gothic", serif;
+    color: white;
+    text-shadow: 10px 10px 3px rgba(0, 0, 0, 0.5);
+    animation: bloodDrip 2s infinite alternate;
+}
+@keyframes bloodDrip {
+    0% { text-shadow: 0 0 5px red; }
+    50% { text-shadow: 0 5px 10px red; }
+    100% { text-shadow: 0 10px 20px red; }
+}
+/*arranges the info*/ 
+.info-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; 
+    gap: 8px; 
+    max-width: 80%;
+    margin: 0 auto; 
+}
+/*designs the text info*/ 
+.infos {
+    display: inline-block;
+    min-width: 180px;
+    text-align: center;
+    white-space: nowrap;
+    top: 900px;
+    left: 0;
+    font-size: 25px;
+    font-family:  "Goudy Old Style";
+    color: white;
+    background: rgb(102, 0, 0); 
+    padding: 10px 20px;
+    border: 2px solid white; 
+    border-radius: 10px;
+    overflow: hidden;
+    transition: color 0.3s ease, border 0.3s ease;
+    position: relative;
+    margin-bottom: 5px;
+    animation: flicker 2.0s infinite alternate;
+}
+/*changes the effects when info is hovered*/ 
+.infos:hover {
+    color: black;
+    background: white;
+    border-color: red; 
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7); 
+}
+.infos::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: red; 
+    transition: left 0.3s ease-in-out;
+    z-index: -1;
+}
+.infos:hover::before {
+    left: 0;
+}
+.lblgoal {
+    font-size: 50px;
+    font-family:  "Goudy Old Style";
+    color: white;
+    left: 30px;
+    top: 1200px;
+    position: absolute;
+    animation: whiteDrip 2s infinite alternate;
+}
+.descgoal {
+    font-size: 70px;
+    font-family:  "Goudy Old Style";
+    color: white;
+    left: 30px;
+    top: 1250px;
+    position: absolute;
+    line-height: 1.0;
+    animation: whiteDrip 2s infinite alternate;
+}
+@keyframes whiteDrip {
+    0% { text-shadow: 0 0 3px rgb(255, 255, 255); }
+    50% { text-shadow: 0 3px 5px rgb(255, 255, 255); }
+    100% { text-shadow: 0 5px 5px rgb(54, 54, 54); }
+}
+
+/*arranges the img cards*/
+.polaroid-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    transition: all 3s ease-out;
+    top: 900px;
+    margin-bottom: 1030px;
+}
+.polaroid {
+    background: rgb(65, 0, 0);
+    padding: 8px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+    width: 180px;
+    height: 240px; 
+    position: absolute;
+    transition: transform 1s ease-out, opacity 1s ease-out;
+    left: 700px;
+}
+/*changes border of the img if dark mode*/ 
+.dark-mode .polaroid{
+    background: white;
+}
+.polaroid img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+/*highlights the image when hovered*/ 
+.polaroid:hover {
+    border: 3px solid rgb(255, 255, 255);
+}
+
+/*background of the magazines*/ 
+.plasticbg {
+    width: 100%;
+    top: 1950px;
+    position: absolute;
+    z-index: -1;
+    opacity: 40%;
+}
+/*arranges the img*/ 
+.maga1 {
+    width: 300px;
+    position: absolute;
+    top: 2010px;
+    left: 150px;
+}
+.maga2 {
+    width: 300px;
+    position: absolute;
+    top: 2010px;
+    left: 520px;
+}
+.maga3 {
+    width: 300px;
+    position: absolute;
+    top: 2010px;
+    left: 860px;
+}
+.maga4 {
+    width: 300px;
+    position: absolute;
+    top: 2420px;
+    left: 150px;
+}
+.maga5 {
+    width: 300px;
+    position: absolute;
+    top: 2420px;
+    left: 520px;
+}
+.maga6 {
+    width: 300px;
+    position: absolute;
+    top: 2420px;
+    left: 860px;
+}
